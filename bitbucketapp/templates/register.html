@@ -1,0 +1,57 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<br><br><br><br><br><br>
+
+<div class="container">
+    <h2>Register</h2>
+
+    {% if messages %}
+      {% for message in messages %}
+        <p style="color:red;">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+
+    <!-- ✅ FORM START -->
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div>
+            <label>Name</label><br>
+            <input type="text" name="name" required>
+        </div><br>
+
+        <div>
+            <label>Email</label><br>
+            <input type="email" name="email" required>
+        </div><br>
+
+        <div>
+            <label>Password</label><br>
+            <input type="password" name="password" required>
+        </div><br>
+
+        <div>
+            <label>Confirm Password</label><br>
+            <input type="password" name="confirm_password" required>
+        </div><br>
+
+        <div>
+            <label>Phone</label><br>
+            <input type="text" name="phone" required>
+        </div><br>
+
+        <div>
+            <label>Profile Picture</label><br>
+            <input type="file" name="profile_pic">
+        </div><br>
+
+        <button type="submit">Register</button>
+    </form>
+    <!-- ✅ FORM END -->
+
+</div>
+{% endblock %}
